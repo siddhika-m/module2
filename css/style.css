@@ -1,0 +1,142 @@
+/* Reset basic styles and set up a clean font */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #333;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Main wrapper container */
+.container {
+  max-width: 1240px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Separates the forms visually */
+}
+
+h1 {
+  text-align: center;
+}
+
+/* Styled Form Card */
+.crud {
+  width: calc(100/3);
+  display: flex;
+}
+
+.hidden {
+  display: none;
+}
+
+form {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 10px;
+}
+
+/* Form Elements Layout */
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #7f8c8d;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* Button Styling */
+button {
+  background-color: #3498db;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Error message spacing */
+span[id="error"] {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* Container for displaying fetched data/tasks */
+
+th,
+td {
+  text-align: left;
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+.checkbtn {
+  background-color: #2ecc71;
+}
+
+.dbtn {
+  background-color: #e74c3c;
+}
+
+/* Error and success message styling */
+.edit-error,
+.check-error,
+#create-error,
+#delete-error,
+#fetch-error {
+  padding: 5px 0;
+  color: #c0392b;
+}
+
+.edit-res,
+.check-res,
+#create-res,
+#delete-res {
+  padding: 5px 0;
+  color: rgb(22, 163, 22)
+}

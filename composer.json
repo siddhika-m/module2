@@ -1,0 +1,12 @@
+{
+    "name": "siddhika/html",
+    "authors": [
+        {
+            "name": "siddhika-m",
+            "email": "siddhika.mathur@innoraft.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
