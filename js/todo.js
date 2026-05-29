@@ -7,6 +7,7 @@ $(document).ready(function () {
   let $create = $('#createform');
   let $edit = $('#editform');
   let $editid;
+  let $d_order = 1;
 
   fetchAll();
 
@@ -22,11 +23,13 @@ $(document).ready(function () {
     clearMessages();
     let $error = $('#create-error');
     let $status = $('#create-res');
+    $d_order++; // Increment the order for the new task
     $.ajax({
       type: 'POST',
       url: '/create',
       data: {
         title: $('#create-title').val(),
+        order: $d_order
       },
       dataType: 'json'
     }).then(function (res) {

@@ -47,12 +47,16 @@ switch ($uri) {
     $controller->fetchAll();
     exit; 
 
+  case '/update-order':
+    header('Content-Type: application/json');
+    $controller = new Todo();
+    $controller->updateOrder();
+    exit;
+
 }
 ?>
 
-<!--
-  Main entry point for the Todo application.
-  -->
+<!--  Main entry point for the Todo application. -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -65,6 +69,7 @@ switch ($uri) {
     integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="/js/todo.js"></script>
+  <script src="/js/drag.js"></script>
 </head>
 
 <body>
@@ -117,7 +122,8 @@ switch ($uri) {
           <th>Mark as Done</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="fetch-body">
+        <!-- Fetched tasks will be dynamically inserted here -->
 
       </tbody>
     </table>

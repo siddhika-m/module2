@@ -51,6 +51,7 @@ class Todo {
   public function create(){
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
       $title = $this->clean($_POST['title']);
+      $order = $_POST['order'];
 
       if(!preg_match("/^[a-zA-Z0-9\s]+$/", $title)){
         echo json_encode(['error' => 'Invalid title. Only letters, numbers, and spaces allowed.']);
@@ -60,11 +61,12 @@ class Todo {
       $check = $this->checkExists($att, $title);
       
       if($check == false){
-        $sql = "INSERT INTO todo (title) VALUES (:title)";
+        $sql = "INSERT INTO todo (title, display_order) VALUES (:title, :order)";
         $stmt =$this->pdo->prepare($sql);
         $result = $stmt->execute([
-          ':title' => $title
-          ]);
+          ':title' => $title,
+          ':order' => $order
+        ]);
         if ($result) {
             echo json_encode(['status' => 'success']);
         } else {
@@ -186,7 +188,7 @@ class Todo {
   public function fetchAll(){
     if($_SERVER['REQUEST_METHOD'] == 'POST' || $_SERVER['REQUEST_METHOD'] == 'GET'){
 
-      $sql = "SELECT * FROM todo ORDER BY check_done DESC";
+      $sql = "SELECT * FROM todo ORDER BY check_done DESC, display_order ASC";
       $stmt =$this->pdo->prepare($sql);
       $fetch = $stmt->execute();
       if ($fetch) {
@@ -196,7 +198,7 @@ class Todo {
           $result = "";
 
           foreach ($tasks as $key => $task){
-            $result .= "<tr>
+            $result .= "<tr data-id='{$task['task_id']}'>
                         <td>{$task['task_id']}</td>
                         <td>{$task['title']}</td>
                         <td>{$task['status']}</td>
@@ -232,6 +234,27 @@ class Todo {
           $result ="<tr><td colspan='6'>Fetch error.</td></tr>";
           echo json_encode(['error' => 'Failed to fetch data.', 'result' => $result]);
       }
+      exit;
+    }
+  }
+
+  public function updateOrder() {
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+      $order = $_POST['order'];
+      $orderArray = explode(',', $order);
+
+      $i = 1;
+      foreach ($orderArray as $index => $taskId) {
+          $sql = "UPDATE todo SET display_order = :order WHERE task_id = :task_id";
+          $stmt = $this->pdo->prepare($sql);
+          $stmt->execute([
+              ':order' => $i,
+              ':task_id' => $taskId
+          ]);
+          $i++;
+      }
+
+      echo json_encode(['status' => 'success']);
       exit;
     }
   }
